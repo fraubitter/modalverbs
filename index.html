@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modal Verbs – Learn & Practice</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #F5F2EC; --surface: #FFFFFF; --text: #1A1814; --text-muted: #6B6860;
+  --accent: #2B4EFF; --accent-light: #EBF0FF;
+  --red: #D63B3B; --red-light: #FDEAEA;
+  --green: #1E7E52; --green-light: #E6F6EE;
+  --amber: #B25C00; --amber-light: #FFF4E0;
+  --border: #E2DED6; --shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+html { scroll-behavior: smooth; }
+body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; font-size: 16px; line-height: 1.6; }
+
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--surface); border-bottom: 1px solid var(--border);
+  padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 60px;
+}
+.nav-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 18px; letter-spacing: -0.5px; }
+.nav-logo span { color: var(--accent); }
+.nav-tabs { display: flex; gap: 4px; }
+.nav-tab { padding: 6px 14px; border-radius: 6px; border: none; background: none; font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500; color: var(--text-muted); cursor: pointer; transition: all 0.2s; }
+.nav-tab:hover { background: var(--bg); color: var(--text); }
+.nav-tab.active { background: var(--accent); color: white; }
+.nav-right { display: flex; align-items: center; gap: 10px; }
+.nav-score { font-size: 13px; font-weight: 500; color: var(--text-muted); background: var(--bg); padding: 5px 14px; border-radius: 20px; }
+.nav-score span { color: var(--accent); font-weight: 700; }
+.nav-timer { font-size: 13px; font-weight: 600; color: var(--green); background: var(--green-light); padding: 5px 14px; border-radius: 20px; display: none; }
+
+section { display: none; min-height: calc(100vh - 60px); padding: 3rem 2rem; max-width: 880px; margin: 0 auto; }
+section.active { display: block; }
+
+.hero { text-align: center; padding: 4rem 2rem 3rem; }
+.hero-badge { display: inline-block; background: var(--accent-light); color: var(--accent); font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 5px 14px; border-radius: 20px; margin-bottom: 1.5rem; }
+.hero h1 { font-family: 'Syne', sans-serif; font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800; line-height: 1.1; letter-spacing: -1px; margin-bottom: 1rem; }
+.hero h1 em { color: var(--accent); font-style: normal; }
+.hero p { font-size: 17px; color: var(--text-muted); max-width: 480px; margin: 0 auto 2.5rem; }
+.hero-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; max-width: 600px; margin: 0 auto 2.5rem; }
+.hero-chip { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.hero-chip .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.dot-red { background: var(--red); } .dot-green { background: var(--green); } .dot-blue { background: var(--accent); } .dot-amber { background: var(--amber); }
+.btn-primary { display: inline-block; background: var(--accent); color: white; padding: 14px 32px; border-radius: 8px; border: none; font-family: 'Syne', sans-serif; font-weight: 700; font-size: 16px; cursor: pointer; transition: all 0.2s; }
+.btn-primary:hover { background: #1a3de8; transform: translateY(-1px); }
+
+.section-heading { font-family: 'Syne', sans-serif; font-size: 26px; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 0.4rem; }
+.section-sub { font-size: 15px; color: var(--text-muted); margin-bottom: 2rem; }
+.category-group { margin-bottom: 2.5rem; }
+.category-label { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 12px; padding-left: 4px; }
+.modal-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.modal-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; cursor: pointer; transition: all 0.2s; }
+.modal-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: var(--shadow); }
+.modal-card.expanded { border-color: var(--accent); }
+.modal-card-top { display: flex; align-items: center; gap: 12px; }
+.modal-verb { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 800; color: var(--accent); min-width: 90px; }
+.modal-meaning { font-size: 14px; color: var(--text-muted); line-height: 1.4; }
+.modal-badge { margin-left: auto; font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 20px; white-space: nowrap; }
+.badge-verbot { background: var(--red-light); color: var(--red); }
+.badge-erlaubnis { background: var(--green-light); color: var(--green); }
+.badge-pflicht { background: var(--accent-light); color: var(--accent); }
+.badge-kein-zwang { background: var(--amber-light); color: var(--amber); }
+.modal-details { display: none; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); }
+.modal-card.expanded .modal-details { display: block; }
+.modal-example { font-style: italic; font-size: 15px; color: var(--text); background: var(--bg); border-radius: 6px; padding: 10px 14px; margin-bottom: 10px; }
+.modal-deutsch { font-size: 13px; color: var(--text-muted); }
+.modal-note { margin-top: 10px; font-size: 13px; padding: 8px 12px; background: var(--amber-light); color: var(--amber); border-radius: 6px; font-weight: 500; }
+.contrast-box { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px 24px; margin-top: 1.5rem; }
+.contrast-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 15px; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+.contrast-title::before { content: ''; display: block; width: 16px; height: 16px; background: var(--amber); border-radius: 3px; flex-shrink: 0; }
+.contrast-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.contrast-item { padding: 12px 14px; border-radius: 8px; }
+.contrast-item.bad { background: var(--red-light); } .contrast-item.good { background: var(--green-light); }
+.contrast-item-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 4px; }
+.contrast-item.bad .contrast-item-label { color: var(--red); } .contrast-item.good .contrast-item-label { color: var(--green); }
+.contrast-item p { font-size: 14px; }
+
+/* PRACTICE */
+.practice-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 2rem; }
+.ptab { padding: 8px 16px; border-radius: 8px; border: 1.5px solid var(--border); background: var(--surface); font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500; color: var(--text-muted); cursor: pointer; transition: all 0.2s; }
+.ptab:hover { border-color: var(--accent); color: var(--accent); }
+.ptab.active { border-color: var(--accent); background: var(--accent); color: white; }
+.ptab .ptab-num { font-size: 11px; opacity: 0.75; margin-left: 3px; }
+.exercise-block { display: none; }
+.exercise-block.active { display: block; }
+
+.exercise-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 26px 28px; margin-bottom: 16px; }
+.ex-type { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+.ex-type::before { content: ''; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.ex-num { font-size: 11px; font-weight: 700; color: var(--accent); background: var(--accent-light); padding: 2px 8px; border-radius: 10px; margin-left: auto; }
+.ex-question { font-size: 16px; margin-bottom: 8px; line-height: 1.6; }
+.ex-translation { font-size: 13px; color: var(--text-muted); font-style: italic; margin-bottom: 14px; }
+
+.options-grid { display: flex; flex-direction: column; gap: 8px; }
+.option-btn { text-align: left; padding: 12px 16px; border-radius: 8px; border: 1.5px solid var(--border); background: var(--surface); font-family: 'DM Sans', sans-serif; font-size: 15px; cursor: pointer; transition: all 0.18s; color: var(--text); }
+.option-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-light); }
+.option-btn.correct { border-color: var(--green); background: var(--green-light); color: var(--green); font-weight: 500; }
+.option-btn.wrong { border-color: var(--red); background: var(--red-light); color: var(--red); }
+.option-btn:disabled { cursor: default; }
+
+.feedback { display: none; margin-top: 14px; padding: 12px 16px; border-radius: 8px; font-size: 14px; font-weight: 500; }
+.feedback.show { display: block; }
+.feedback.ok { background: var(--green-light); color: var(--green); }
+.feedback.err { background: var(--red-light); color: var(--red); }
+
+.blank-input { display: inline-block; border: none; border-bottom: 2px solid var(--accent); background: transparent; font-family: 'DM Sans', sans-serif; font-size: 15px; width: 120px; text-align: center; padding: 2px 4px; outline: none; color: var(--text); }
+.blank-input.correct { border-color: var(--green); color: var(--green); }
+.blank-input.wrong { border-color: var(--red); color: var(--red); }
+.check-btn { margin-top: 14px; padding: 9px 22px; border-radius: 7px; border: 1.5px solid var(--accent); background: var(--accent-light); color: var(--accent); font-family: 'Syne', sans-serif; font-weight: 700; font-size: 14px; cursor: pointer; transition: all 0.2s; }
+.check-btn:hover { background: var(--accent); color: white; }
+
+/* MATCHING */
+.match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.match-col-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-muted); margin-bottom: 8px; }
+.match-item { padding: 11px 14px; border-radius: 8px; border: 1.5px solid var(--border); font-size: 14px; cursor: pointer; transition: all 0.2s; background: var(--surface); user-select: none; min-height: 46px; display: flex; align-items: center; margin-bottom: 8px; }
+.match-item:hover { border-color: var(--accent); }
+.match-item.selected { border-color: var(--accent); background: var(--accent-light); font-weight: 500; }
+.match-item.matched-ok { border-color: var(--green); background: var(--green-light); color: var(--green); font-weight: 500; cursor: default; }
+.match-item.matched-err { border-color: var(--red); background: var(--red-light); color: var(--red); cursor: default; }
+
+/* ERROR CORRECTION */
+.error-word { color: var(--red); text-decoration: underline dotted; font-weight: 600; }
+.correction-input { border: none; border-bottom: 2px solid var(--accent); background: transparent; font-family: 'DM Sans', sans-serif; font-size: 15px; width: 130px; text-align: center; outline: none; color: var(--text); padding: 2px 4px; }
+.correction-input.correct { border-color: var(--green); color: var(--green); }
+.correction-input.wrong { border-color: var(--red); color: var(--red); }
+
+/* SORTING */
+.sort-bank { display: flex; flex-wrap: wrap; gap: 8px; min-height: 54px; padding: 10px; border: 2px dashed var(--border); border-radius: 8px; margin-bottom: 16px; background: var(--bg); }
+.sort-word { padding: 8px 14px; border-radius: 6px; background: var(--surface); border: 1.5px solid var(--border); font-size: 14px; font-weight: 500; cursor: pointer; user-select: none; transition: all 0.15s; }
+.sort-word:hover { border-color: var(--accent); }
+.sort-word.selected-sort { border-color: var(--accent); background: var(--accent-light); color: var(--accent); }
+.sort-word.zone-ok { border-color: var(--green); background: var(--green-light); color: var(--green); cursor: default; }
+.sort-word.zone-err { border-color: var(--red); background: var(--red-light); color: var(--red); cursor: default; }
+.sort-zones { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.sort-zone { background: var(--bg); border-radius: 8px; padding: 10px; border: 1px solid var(--border); }
+.sort-zone-label { font-size: 12px; font-weight: 600; color: var(--text-muted); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.06em; }
+.sort-drop { min-height: 48px; border: 2px dashed var(--border); border-radius: 6px; padding: 6px 8px; display: flex; flex-wrap: wrap; gap: 6px; transition: border-color 0.2s; cursor: pointer; }
+.sort-drop.highlight { border-color: var(--accent); background: var(--accent-light); }
+
+/* QUIZ */
+.quiz-bar-bg { height: 6px; background: var(--border); border-radius: 3px; margin: 8px 0 24px; }
+.quiz-bar { height: 6px; background: var(--accent); border-radius: 3px; transition: width 0.4s; }
+.quiz-counter { font-size: 13px; color: var(--text-muted); }
+.quiz-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 36px 32px; text-align: center; max-width: 600px; margin: 0 auto; }
+.quiz-sentence { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 700; line-height: 1.4; margin-bottom: 8px; }
+.blank-word { display: inline-block; min-width: 100px; border-bottom: 3px solid var(--accent); color: var(--accent); }
+.quiz-translation { font-size: 14px; color: var(--text-muted); margin-bottom: 28px; font-style: italic; }
+.quiz-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.quiz-opt { padding: 14px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--surface); font-family: 'Syne', sans-serif; font-weight: 700; font-size: 16px; cursor: pointer; transition: all 0.18s; color: var(--text); }
+.quiz-opt:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-light); }
+.quiz-opt.correct { border-color: var(--green); background: var(--green-light); color: var(--green); }
+.quiz-opt.wrong { border-color: var(--red); background: var(--red-light); color: var(--red); }
+.quiz-opt:disabled { cursor: default; }
+.quiz-next { margin-top: 20px; padding: 12px 28px; border-radius: 8px; border: none; background: var(--accent); color: white; font-family: 'Syne', sans-serif; font-weight: 700; font-size: 15px; cursor: pointer; display: none; }
+.quiz-next.show { display: inline-block; }
+.progress-dots { display: flex; gap: 5px; justify-content: center; flex-wrap: wrap; margin-bottom: 1.5rem; }
+.progress-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--border); transition: background 0.3s; }
+.progress-dot.done { background: var(--green); } .progress-dot.active { background: var(--accent); } .progress-dot.wrong-dot { background: var(--red); }
+.result-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 48px 32px; text-align: center; max-width: 500px; margin: 0 auto; }
+.result-score { font-family: 'Syne', sans-serif; font-size: 72px; font-weight: 800; color: var(--accent); line-height: 1; }
+.result-label { font-size: 18px; color: var(--text-muted); margin: 8px 0 24px; }
+.result-msg { font-size: 15px; margin-bottom: 28px; line-height: 1.6; }
+.btn-restart { padding: 12px 28px; border-radius: 8px; border: none; background: var(--accent); color: white; font-family: 'Syne', sans-serif; font-weight: 700; font-size: 15px; cursor: pointer; }
+.btn-secondary { padding: 12px 28px; border-radius: 8px; background: transparent; color: var(--accent); border: 1.5px solid var(--accent); font-family: 'Syne', sans-serif; font-weight: 700; font-size: 15px; cursor: pointer; margin-top: 12px; }
+
+.practice-footer { text-align: center; margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--border); }
+
+@media (max-width: 600px) {
+  nav { padding: 0 1rem; }
+  .nav-score { display: none; }
+  section { padding: 2rem 1rem; }
+  .quiz-options, .sort-zones, .match-grid, .contrast-row { grid-template-columns: 1fr; }
+}
+.fade-in { animation: fadeIn 0.35s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Modal<span>Verbs</span></div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showSection('home')">Start</button>
+    <button class="nav-tab" onclick="showSection('learn')">Regeln</button>
+    <button class="nav-tab" onclick="showSection('practice')">Übungen</button>
+    <button class="nav-tab" onclick="showSection('quiz')">Quiz</button>
+  </div>
+  <div class="nav-right">
+    <div class="nav-timer" id="navTimer">⏱ 20:00</div>
+    <div class="nav-score">Punkte: <span id="scoreDisplay">0</span></div>
+  </div>
+</nav>
+
+<!-- HOME -->
+<section id="home" class="active">
+  <div class="hero fade-in">
+    <div class="hero-badge">Klasse 5–8 · Englisch · ~30 Min.</div>
+    <h1>Master the<br><em>Modal Verbs</em></h1>
+    <p>Lerne die sieben wichtigsten Modalverben – mit Erklärungen, 5 Übungstypen und einem Abschluss-Quiz.</p>
+    <div class="hero-grid">
+      <div class="hero-chip"><span class="dot dot-red"></span>mustn't</div>
+      <div class="hero-chip"><span class="dot dot-red"></span>can't</div>
+      <div class="hero-chip"><span class="dot dot-green"></span>can</div>
+      <div class="hero-chip"><span class="dot dot-green"></span>may</div>
+      <div class="hero-chip"><span class="dot dot-blue"></span>must</div>
+      <div class="hero-chip"><span class="dot dot-red"></span>may not</div>
+      <div class="hero-chip"><span class="dot dot-amber"></span>needn't</div>
+    </div>
+    <button class="btn-primary" onclick="showSection('learn')">Jetzt starten →</button>
+  </div>
+</section>
+
+<!-- LEARN -->
+<section id="learn">
+  <div class="fade-in">
+    <h2 class="section-heading">Die Regeln</h2>
+    <p class="section-sub">Klicke auf eine Karte, um Beispiele und Erklärungen zu sehen.</p>
+    <div class="category-group">
+      <div class="category-label">Verbot</div>
+      <div class="modal-cards">
+        <div class="modal-card" onclick="toggleCard(this)">
+          <div class="modal-card-top"><div class="modal-verb">mustn't</div><div class="modal-meaning">streng verboten</div><span class="modal-badge badge-verbot">Verbot</span></div>
+          <div class="modal-details">
+            <div class="modal-example">"You mustn't run in the hallway."</div>
+            <div class="modal-deutsch">Du darfst nicht auf dem Flur rennen. (Es ist verboten!)</div>
+            <div class="modal-note">⚠ Achtung: mustn't = Verbot, NICHT „nicht müssen"!</div>
+          </div>
+        </div>
+        <div class="modal-card" onclick="toggleCard(this)">
+          <div class="modal-card-top"><div class="modal-verb">can't</div><div class="modal-meaning">verboten / unmöglich</div><span class="modal-badge badge-verbot">Verbot</span></div>
+          <div class="modal-details">
+            <div class="modal-example">"You can't park here."</div>
+            <div class="modal-deutsch">Hier darfst du nicht parken.</div>
+          </div>
+        </div>
+        <div class="modal-card" onclick="toggleCard(this)">
+          <div class="modal-card-top"><div class="modal-verb">may not</div><div class="modal-meaning">verboten (formell)</div><span class="modal-badge badge-verbot">Verbot</span></div>
+          <div class="modal-details">
+            <div class="modal-example">"You may not use your phone during the exam."</div>
+            <div class="modal-deutsch">Du darfst dein Handy nicht benutzen. (formell)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="category-group">
+      <div class="category-label">Erlaubnis</div>
+      <div class="modal-cards">
+        <div class="modal-card" onclick="toggleCard(this)">
+          <div class="modal-card-top"><div class="modal-verb">can</div><div class="modal-meaning">erlaubt / Fähigkeit</div><span class="modal-badge badge-erlaubnis">Erlaubnis</span></div>
+          <div class="modal-details">
+            <div class="modal-example">"You can use a calculator today."</div>
+            <div class="modal-deutsch">Du kannst heute einen Taschenrechner benutzen. (informell)</div>
+          </div>
+        </div>
+        <div class="modal-card" onclick="toggleCard(this)">
+          <div class="modal-card-top"><div class="modal-verb">may</div><div class="modal-meaning">erlaubt (formeller)</div><span class="modal-badge badge-erlaubnis">Erlaubnis</span></div>
+          <div class="modal-details">
+            <div class="modal-example">"May I leave the room, please?"</div>
+            <div class="modal-deutsch">Darf ich den Raum verlassen, bitte? (höflicher als „can")</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="category-group">
+      <div class="category-label">Pflicht</div>
+      <div class="modal-cards">
+        <div class="modal-card" onclick="toggleCard(this)">
+          <div class="modal-card-top"><div class="modal-verb">must</div><div class="modal-meaning">Pflicht / Notwendigkeit</div><span class="modal-badge badge-pflicht">Pflicht</span></div>
+          <div class="modal-details">
+            <div class="modal-example">"You must wear a seatbelt."</div>
+            <div class="modal-deutsch">Du musst einen Sicherheitsgurt tragen. (Pflicht!)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="category-group">
+      <div class="category-label">Kein Zwang</div>
+      <div class="modal-cards">
+        <div class="modal-card" onclick="toggleCard(this)">
+          <div class="modal-card-top"><div class="modal-verb">needn't</div><div class="modal-meaning">nicht notwendig (aber erlaubt)</div><span class="modal-badge badge-kein-zwang">Kein Zwang</span></div>
+          <div class="modal-details">
+            <div class="modal-example">"You needn't bring a dictionary."</div>
+            <div class="modal-deutsch">Du brauchst kein Wörterbuch mitzubringen.</div>
+            <div class="modal-note">⚠ needn't ≠ mustn't! needn't = nicht nötig, mustn't = verboten</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="contrast-box">
+      <div class="contrast-title">Der häufigste Fehler: mustn't vs. needn't</div>
+      <div class="contrast-row">
+        <div class="contrast-item bad"><div class="contrast-item-label">Falsch</div><p>"You <strong>mustn't</strong> bring a pen."<br><em>wenn gemeint: Du brauchst keinen Stift</em></p></div>
+        <div class="contrast-item good"><div class="contrast-item-label">Richtig</div><p>"You <strong>needn't</strong> bring a pen."<br><em>= nicht nötig, aber erlaubt</em></p></div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:2.5rem;">
+      <button class="btn-primary" onclick="showSection('practice')">Weiter zu den Übungen →</button>
+    </div>
+  </div>
+</section>
+
+<!-- PRACTICE -->
+<section id="practice">
+  <div class="fade-in">
+    <h2 class="section-heading">Übungen</h2>
+    <p class="section-sub">5 verschiedene Übungstypen – ca. 20 Minuten Übungszeit.</p>
+    <div class="practice-tabs">
+      <button class="ptab active" onclick="showPTab(0)">A · Multiple Choice <span class="ptab-num">8 Aufg.</span></button>
+      <button class="ptab" onclick="showPTab(1)">B · Lückentext <span class="ptab-num">8 Aufg.</span></button>
+      <button class="ptab" onclick="showPTab(2)">C · Zuordnung <span class="ptab-num">8 Paare</span></button>
+      <button class="ptab" onclick="showPTab(3)">D · Fehler korrigieren <span class="ptab-num">6 Sätze</span></button>
+      <button class="ptab" onclick="showPTab(4)">E · Sortieren <span class="ptab-num">12 Sätze</span></button>
+    </div>
+
+    <!-- A: MULTIPLE CHOICE -->
+    <div class="exercise-block active" id="pblock-0">
+      <div class="exercise-card">
+        <div class="ex-type">Multiple Choice <span class="ex-num">1 / 8</span></div>
+        <div class="ex-question">"You ___ eat in the library. It is strictly forbidden."</div>
+        <div class="ex-translation">Du darfst in der Bibliothek nicht essen.</div>
+        <div class="options-grid" id="mc1">
+          <button class="option-btn" onclick="checkMC(this,'mc1',['mustn\'t'],'Richtig! Streng verboten = mustn\'t.','mc1-fb')">mustn't</button>
+          <button class="option-btn" onclick="checkMC(this,'mc1',['mustn\'t'],'Falsch. needn\'t = nicht nötig, aber nicht verboten.','mc1-fb')">needn't</button>
+          <button class="option-btn" onclick="checkMC(this,'mc1',['mustn\'t'],'Falsch. may = Erlaubnis.','mc1-fb')">may</button>
+          <button class="option-btn" onclick="checkMC(this,'mc1',['mustn\'t'],'Falsch. can = Erlaubnis/Fähigkeit.','mc1-fb')">can</button>
+        </div>
+        <div class="feedback" id="mc1-fb"></div>
+      </div>
+      <div class="exercise-card">
+        <div class="ex-type">Multiple Choice <span class="ex-num">2 / 8</span></div>
+        <div class="ex-question">"___ I open the window, please?" (höflich)</div>
+        <div class="ex-translation">Darf ich das Fenster öffnen, bitte?</div>
+        <div class="options-grid" id="mc2">
+          <button class="option-btn" onclick="checkMC(this,'mc2',['May'],'Richtig! May ist die höflichere Form für Erlaubnis.','mc2-fb')">May</button>
+          <button class="option-btn" onclick="checkMC(this,'mc2',['May'],'Falsch. Must = Pflicht.','mc2-fb')">Must</button>
+          <button class="option-btn" onclick="checkMC(this,'mc2',['May'],'Falsch. Needn\'t = kein Zwang.','mc2-fb')">Needn't</button>
+          <button class="option-btn" onclick="checkMC(this,'mc2',['May'],'Falsch. Mustn\'t = Verbot.','mc2-fb')">Mustn't</button>
+        </div>
+        <div class="feedback" id="mc2-fb"></div>
+      </div>
+      <div class="exercise-card">
+        <div class="ex-type">Multiple Choice <span class="ex-num">3 / 8</span></div>
+        <div class="ex-question">"You ___ bring an umbrella – the forecast says sunshine all day."</div>
+        <div class="ex-translation">Du brauchst keinen Regenschirm – es ist nicht nötig.</div>
+        <div class="options-grid" id="mc3">
+          <button class="option-btn" onclick="checkMC(this,'mc3',['needn\'t'],'Richtig! Nicht nötig = needn\'t.','mc3-fb')">needn't</button>
+          <button class="option-btn" onclick="checkMC(this,'mc3',['needn\'t'],'Falsch! mustn\'t = verboten, nicht „nicht nötig".','mc3-fb')">mustn't</button>
+          <button class="option-btn" onclick="checkMC(this,'mc3',['needn\'t'],'Falsch. must = Pflicht.','mc3-fb')">must</button>
+          <button class="option-btn" onclick="checkMC(this,'mc3',['needn\'t'],'Falsch. may not = formelles Verbot.','mc3-fb')">may not</button>
+        </div>
+        <div class="feedback" id="mc3-fb"></div>
+      </div>
+      <div class="exercise-card">
+        <div class="ex-type">Multiple Choice <span class="ex-num">4 / 8</span></div>
+        <div class="ex-question">"You ___ smoke anywhere in this building." (formelles Schild)</div>
+        <div class="ex-translation">Du darfst in diesem Gebäude nirgends rauchen.</div>
+        <div class="options-grid" id="mc4">
+          <button class="option-btn" onclick="checkMC(this,'mc4',['may not'],'Richtig! Formelles Verbot = may not.','mc4-fb')">may not</button>
+          <button class="option-btn" onclick="checkMC(this,'mc4',['may not'],'Falsch. needn\'t = nicht nötig.','mc4-fb')">needn't</button>
+          <button class="option-btn" onclick="checkMC(this,'mc4',['may not'],'Falsch. can = Erlaubnis.','mc4-fb')">can</button>
+          <button class="option-btn" onclick="checkMC(this,'mc4',['may not'],'Falsch. must = Pflicht.','mc4-fb')">must</button>
+        </div>
+        <div class="feedback" id="mc4-fb"></div>
+      </div>
+      <div class="exercise-card">
+        <div class="ex-type">Multiple Choice <span class="ex-num">5 / 8</span></div>
+        <div class="ex-question">"All passengers ___ fasten their seatbelts before take-off."</div>
+        <div class="ex-translation">Alle Passagiere müssen ihre Sicherheitsgurte anlegen. (Pflicht)</div>
+        <div class="options-grid" id="mc5">
+          <button class="option-btn" onclick="checkMC(this,'mc5',['must'],'Richtig! Pflicht = must.','mc5-fb')">must</button>
+          <button class="option-btn" onclick="checkMC(this,'mc5',['must'],'Falsch. can = Erlaubnis/Fähigkeit.','mc5-fb')">can</button>
+          <button class="option-btn" onclick="checkMC(this,'mc5',['must'],'Falsch. needn\'t = kein Zwang.','mc5-fb')">needn't</button>
+          <button class="option-btn" onclick="checkMC(this,'mc5',['must'],'Falsch. may = Erlaubnis.','mc5-fb')">may</button>
+        </div>
+        <div class="feedback" id="mc5-fb"></div>
+      </div>
+      <div class="exercise-card">
+        <div class="ex-type">Multiple Choice <span class="ex-num">6 / 8</span></div>
+        <div class="ex-question">"You ___ pay – entry to this museum is completely free!"</div>
+        <div class="ex-translation">Du musst nicht bezahlen – der Eintritt ist kostenlos!</div>
+        <div class="options-grid" id="mc6">
+          <button class="option-btn" onclick="checkMC(this,'mc6',['needn\'t'],'Richtig! Kein Zwang = needn\'t.','mc6-fb')">needn't</button>
+          <button class="option-btn" onclick="checkMC(this,'mc6',['needn\'t'],'Falsch! mustn\'t würde bedeuten: zahlen ist verboten.','mc6-fb')">mustn't</button>
+          <button class="option-btn" onclick="checkMC(this,'mc6',['needn\'t'],'Falsch. must = Pflicht.','mc6-fb')">must</button>
+          <button class="option-btn" onclick="checkMC(this,'mc6',['needn\'t'],'Falsch. may not = Verbot.','mc6-fb')">may not</button>
+        </div>
+        <div class="feedback" id="mc6-fb"></div>
+      </div>
+      <div class="exercise-card">
+        <div class="ex-type">Multiple Choice <span class="ex-num">7 / 8</span></div>
+        <div class="ex-question">"You ___ talk during the exam. It is against the rules."</div>
+        <div class="ex-translation">Du darfst während der Prüfung nicht reden.</div>
+        <div class="options-grid" id="mc7">
+          <button class="option-btn" onclick="checkMC(this,'mc7',['can\'t','mustn\'t'],'Richtig! Verbot = can\'t.','mc7-fb')">can't</button>
+          <button class="option-btn" onclick="checkMC(this,'mc7',['can\'t','mustn\'t'],'Richtig! Verbot = mustn\'t.','mc7-fb')">mustn't</button>
+          <button class="option-btn" onclick="checkMC(this,'mc7',['can\'t','mustn\'t'],'Falsch. may = Erlaubnis.','mc7-fb')">may</button>
+          <button class="option-btn" onclick="checkMC(this,'mc7',['can\'t','mustn\'t'],'Falsch. needn\'t = kein Zwang.','mc7-fb')">needn't</button>
+        </div>
+        <div class="feedback" id="mc7-fb"></div>
+      </div>
+      <div class="exercise-card">
+        <div class="ex-type">Multiple Choice <span class="ex-num">8 / 8</span></div>
+        <div class="ex-question">"You ___ come to the party, but it would be nice to see you."</div>
+        <div class="ex-translation">Du musst nicht kommen, aber es wäre schön, dich zu sehen.</div>
+        <div class="options-grid" id="mc8">
+          <button class="option-btn" onclick="checkMC(this,'mc8',['needn\'t'],'Richtig! Kein Zwang = needn\'t.','mc8-fb')">needn't</button>
+          <button class="option-btn" onclick="checkMC(this,'mc8',['needn\'t'],'Falsch. mustn\'t = verboten.','mc8-fb')">mustn't</button>
+          <button class="option-btn" onclick="checkMC(this,'mc8',['needn\'t'],'Falsch. must = Pflicht.','mc8-fb')">must</button>
+          <button class="option-btn" onclick="checkMC(this,'mc8',['needn\'t'],'Falsch. may not = Verbot.','mc8-fb')">may not</button>
+        </div>
+        <div class="feedback" id="mc8-fb"></div>
+      </div>
+      <div class="practice-footer">
+        <button class="btn-primary" onclick="showPTab(1)">Weiter zu B: Lückentext →</button>
+      </div>
+    </div>
+
+    <!-- B: LÜCKENTEXT -->
+    <div class="exercise-block" id="pblock-1">
+      <div class="exercise-card">
+        <div class="ex-type">Lückentext <span class="ex-num">1 / 8</span></div>
+        <div class="ex-question">Students <input class="blank-input" id="lb1" placeholder="___"> arrive on time. Being late is not acceptable.</div>
+        <div class="ex-translation">(Pflicht)</div>
+        <button class="check-btn" onclick="checkBlank('lb1',['must'],'Richtig! Pflicht = must.','lb1-fb')">Prüfen</button>
+        <div class="feedback" id="lb1-fb"></div>
+      </div>
+      <div class="exercise-card">
+        <div class="ex-type">Lückentext <span class="ex-num">2 / 8</span></div>
+        <div class="ex-question">You <input class="blank-input" id="lb2" placeholder="___"> speak during the test. It is strictly forbidden.</div>
+        <div class="ex-translation">(Verbot)</div>
+        <button class="check-btn" onclick="checkBlank('lb2',[`mustn't`,'may not',`can't`],'Richtig! Verbot = mustn\'t / may not / can\'t.','lb2-fb')">Prüfen</button>
+        <div class="feedback" id="lb2-fb"></div>
+      </div>
+      <div class="exercise-card">
+        <div class="ex-type">Lückentext <span class="ex-num">3 / 8</span></div>
+        <div class="ex-question">You <input class="blank-input" id="lb3" placeholder="___"> wear a uniform – our school doesn't have one.</div>
+        <div class="ex-translation">(kein Zwang)</div>
+        <button class="check-btn" onclick="checkBlank('lb3',[`needn't`],'Richtig! Kein Zwang = needn\'t.','lb3-fb')">Prüfen</button>
+        <div class="feedback" id="lb3-fb"></div>
+      </div>
+      <div class="exercise-card">
+        <div class="ex-type">Lückentext <span class="ex-num">4 / 8</span></div>
+        <div class="ex-question"><input class="blank-input" id="lb4" placeholder="___"> I borrow your pen? Mine has run out of ink.</div>
+        <div class="ex-translation">(Erlaubnis anfragen)</div>
+        <button class="check-btn" onclick="checkBlank('lb4',['can','may'],'Richtig! Erlaubnis = can (informell) oder may (höflich).','lb4-fb')">Prüfen</button>
+        <div class="feedback" id="lb4-fb"></div>
+      </div>
+      <div class="exercise-card">
+        <div class="ex-type">Lückentext <span class="ex-num">5 / 8</span></div>
+        <div class="ex-question">Visitors <input class="blank-input" id="lb5" placeholder="___"> take photos inside the gallery.</div>
+        <div class="ex-translation">(formelles Verbot)</div>
+        <button class="check-btn" onclick="checkBlank('lb5',['may not',`mustn't`,`can't`],'Richtig! Formelles Verbot = may not / mustn\'t / can\'t.','lb5-fb')">Prüfen</button>
+        <div class="feedback" id="lb5-fb"></div>
+      </div>
+      <div class="exercise-card">
+        <div class="ex-type">Lückentext <span class="ex-num">6 / 8</span></div>
+        <div class="ex-question">You <input class="blank-input" id="lb6" placeholder="___"> bring a gift to the party – your presence is enough.</div>
+        <div class="ex-translation">(kein Zwang)</div>
+        <button class="check-btn" onclick="checkBlank('lb6',[`needn't`],'Richtig! Kein Zwang = needn\'t.','lb6-fb')">Prüfen</button>
+        <div class="feedback" id="lb6-fb"></div>
+      </div>
+      <div class="exercise-card">
+        <div class="ex-type">Lückentext <span class="ex-num">7 / 8</span></div>
+        <div class="ex-question">You <input class="blank-input" id="lb7" placeholder="___"> wash your hands before cooking – it is important for hygiene.</div>
+        <div class="ex-translation">(Pflicht / starke Notwendigkeit)</div>
+        <button class="check-btn" onclick="checkBlank('lb7',['must'],'Richtig! Starke Notwendigkeit = must.','lb7-fb')">Prüfen</button>
+        <div class="feedback" id="lb7-fb"></div>
+      </div>
+      <div class="exercise-card">
+        <div class="ex-type">Lückentext <span class="ex-num">8 / 8</span></div>
+        <div class="ex-question">Children under 12 <input class="blank-input" id="lb8" placeholder="___"> enter this area without an adult.</div>
+        <div class="ex-translation">(Verbot)</div>
+        <button class="check-btn" onclick="checkBlank('lb8',[`mustn't`,`can't`,'may not'],'Richtig! Verbot = mustn\'t / can\'t / may not.','lb8-fb')">Prüfen</button>
+        <div class="feedback" id="lb8-fb"></div>
+      </div>
+      <div class="practice-footer">
+        <button class="btn-primary" onclick="showPTab(2)">Weiter zu C: Zuordnung →</button>
+      </div>
+    </div>
+
+    <!-- C: MATCHING -->
+    <div class="exercise-block" id="pblock-2">
+      <div class="exercise-card">
+        <div class="ex-type">Zuordnung <span class="ex-num">8 Paare</span></div>
+        <p style="font-size:14px;color:var(--text-muted);margin-bottom:18px;">Klicke zuerst auf eine englische Karte (links), dann auf die passende deutsche Bedeutung (rechts).</p>
+        <div class="match-grid">
+          <div><div class="match-col-label">Englisch</div><div id="match-left"></div></div>
+          <div><div class="match-col-label">Deutsch</div><div id="match-right"></div></div>
+        </div>
+        <div class="feedback" id="match-fb"></div>
+        <button class="check-btn" style="margin-top:16px;" onclick="resetMatch()">Neu starten</button>
+      </div>
+      <div class="practice-footer">
+        <button class="btn-primary" onclick="showPTab(3)">Weiter zu D: Fehler korrigieren →</button>
+      </div>
+    </div>
+
+    <!-- D: ERROR CORRECTION -->
+    <div class="exercise-block" id="pblock-3">
+      <p style="font-size:15px;color:var(--text-muted);margin-bottom:1.5rem;">In jedem Satz ist das <span class="error-word">rot unterstrichene</span> Modalverb falsch. Schreibe das richtige Wort in das Feld.</p>
+      <div class="exercise-card">
+        <div class="ex-type">Fehler korrigieren <span class="ex-num">1 / 6</span></div>
+        <div class="ex-question">You <span class="error-word">mustn't</span> bring your dictionary – we have copies for everyone. → <input class="correction-input" id="ec1" placeholder="___"></div>
+        <div class="ex-translation">Du brauchst dein Wörterbuch nicht mitzubringen.</div>
+        <button class="check-btn" onclick="checkBlank('ec1',[`needn't`],'Richtig! Kein Zwang = needn\'t, nicht mustn\'t (= verboten).','ec1-fb')">Prüfen</button>
+        <div class="feedback" id="ec1-fb"></div>
+      </div>
+      <div class="exercise-card">
+        <div class="ex-type">Fehler korrigieren <span class="ex-num">2 / 6</span></div>
+        <div class="ex-question">Students <span class="error-word">can</span> cheat – it is against the school rules. → <input class="correction-input" id="ec2" placeholder="___"></div>
+        <div class="ex-translation">Schüler dürfen nicht schummeln.</div>
+        <button class="check-btn" onclick="checkBlank('ec2',[`mustn't`,`can't`,'may not'],'Richtig! Verbot = mustn\'t / can\'t / may not.','ec2-fb')">Prüfen</button>
+        <div class="feedback" id="ec2-fb"></div>
+      </div>
+      <div class="exercise-card">
+        <div class="ex-type">Fehler korrigieren <span class="ex-num">3 / 6</span></div>
+        <div class="ex-question">You <span class="error-word">needn't</span> wear a seatbelt – it's the law in every country. → <input class="correction-input" id="ec3" placeholder="___"></div>
+        <div class="ex-translation">Du musst einen Sicherheitsgurt tragen.</div>
+        <button class="check-btn" onclick="checkBlank('ec3',['must'],'Richtig! Pflicht = must, nicht needn\'t.','ec3-fb')">Prüfen</button>
+        <div class="feedback" id="ec3-fb"></div>
+      </div>
+      <div class="exercise-card">
+        <div class="ex-type">Fehler korrigieren <span class="ex-num">4 / 6</span></div>
+        <div class="ex-question">You <span class="error-word">must</span> enter this room – it's private. → <input class="correction-input" id="ec4" placeholder="___"></div>
+        <div class="ex-translation">Du darfst diesen Raum nicht betreten.</div>
+        <button class="check-btn" onclick="checkBlank('ec4',[`mustn't`,`can't`,'may not'],'Richtig! Verbot = mustn\'t / can\'t / may not.','ec4-fb')">Prüfen</button>
+        <div class="feedback" id="ec4-fb"></div>
+      </div>
+      <div class="exercise-card">
+        <div class="ex-type">Fehler korrigieren <span class="ex-num">5 / 6</span></div>
+        <div class="ex-question">You <span class="error-word">may not</span> sit anywhere you like – all seats are free. → <input class="correction-input" id="ec5" placeholder="___"></div>
+        <div class="ex-translation">Du kannst irgendwo sitzen – alle Plätze sind frei.</div>
+        <button class="check-btn" onclick="checkBlank('ec5',['can','may'],'Richtig! Erlaubnis = can (informell) / may (formell).','ec5-fb')">Prüfen</button>
+        <div class="feedback" id="ec5-fb"></div>
+      </div>
+      <div class="exercise-card">
+        <div class="ex-type">Fehler korrigieren <span class="ex-num">6 / 6</span></div>
+        <div class="ex-question">You <span class="error-word">must</span> hurry – the train doesn't leave for another hour. → <input class="correction-input" id="ec6" placeholder="___"></div>
+        <div class="ex-translation">Du brauchst nicht zu eilen – der Zug fährt erst in einer Stunde.</div>
+        <button class="check-btn" onclick="checkBlank('ec6',[`needn't`],'Richtig! Kein Zwang = needn\'t.','ec6-fb')">Prüfen</button>
+        <div class="feedback" id="ec6-fb"></div>
+      </div>
+      <div class="practice-footer">
+        <button class="btn-primary" onclick="showPTab(4)">Weiter zu E: Sortieren →</button>
+      </div>
+    </div>
+
+    <!-- E: SORTING -->
+    <div class="exercise-block" id="pblock-4">
+      <div class="exercise-card">
+        <div class="ex-type">Sortieren <span class="ex-num">12 Sätze</span></div>
+        <p style="font-size:14px;color:var(--text-muted);margin-bottom:14px;">Klicke einen Satz an (er wird blau markiert), dann klicke auf die passende Kategorie unten.</p>
+        <div class="sort-bank" id="sort-bank"></div>
+        <div class="sort-zones">
+          <div class="sort-zone">
+            <div class="sort-zone-label" style="color:var(--red);">🚫 Verbot</div>
+            <div class="sort-drop" id="zone-verbot" onclick="dropToZone('verbot')"></div>
+          </div>
+          <div class="sort-zone">
+            <div class="sort-zone-label" style="color:var(--green);">✅ Erlaubnis</div>
+            <div class="sort-drop" id="zone-erlaubnis" onclick="dropToZone('erlaubnis')"></div>
+          </div>
+          <div class="sort-zone">
+            <div class="sort-zone-label" style="color:var(--accent);">📋 Pflicht</div>
+            <div class="sort-drop" id="zone-pflicht" onclick="dropToZone('pflicht')"></div>
+          </div>
+          <div class="sort-zone">
+            <div class="sort-zone-label" style="color:var(--amber);">💛 Kein Zwang</div>
+            <div class="sort-drop" id="zone-kein-zwang" onclick="dropToZone('kein-zwang')"></div>
+          </div>
+        </div>
+        <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="check-btn" onclick="checkSort()">Alle prüfen</button>
+          <button class="check-btn" onclick="resetSort()" style="background:var(--bg);border-color:var(--border);color:var(--text-muted);">Neu starten</button>
+        </div>
+        <div class="feedback" id="sort-fb"></div>
+      </div>
+      <div class="practice-footer">
+        <button class="btn-primary" onclick="startQuiz()">Zum Abschluss-Quiz →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz">
+  <div class="fade-in">
+    <h2 class="section-heading">Abschluss-Quiz</h2>
+    <p class="section-sub">15 Fragen – zeige was du gelernt hast!</p>
+    <div id="quizContent"></div>
+  </div>
+</section>
+
+<script>
+let score = 0;
+let quizIndex = 0, quizCorrect = 0, quizResults = [];
+let timerInterval = null, timerSeconds = 1200;
+let matchSelected = null;
+let sortSelected = null;
+
+function showSection(id) {
+  document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const tabs = document.querySelectorAll('.nav-tab');
+  ['home','learn','practice','quiz'].forEach((s,i) => { if(s===id) tabs[i].classList.add('active'); });
+  window.scrollTo(0,0);
+  if (id === 'practice') { startTimer(); initMatch(); initSort(); }
+  if (id === 'quiz') startQuiz();
+}
+
+function showPTab(i) {
+  document.querySelectorAll('.ptab').forEach((t,idx) => t.classList.toggle('active', idx===i));
+  document.querySelectorAll('.exercise-block').forEach((b,idx) => b.classList.toggle('active', idx===i));
+  window.scrollTo(0,0);
+}
+
+function toggleCard(card) { card.classList.toggle('expanded'); }
+
+function startTimer() {
+  if (timerInterval) return;
+  const el = document.getElementById('navTimer');
+  el.style.display = 'block';
+  timerInterval = setInterval(() => {
+    timerSeconds--;
+    if (timerSeconds <= 0) { clearInterval(timerInterval); el.textContent = '⏱ 0:00'; return; }
+    const m = Math.floor(timerSeconds/60), s = timerSeconds%60;
+    el.textContent = `⏱ ${m}:${s.toString().padStart(2,'0')}`;
+    if (timerSeconds <= 120) { el.style.background='var(--red-light)'; el.style.color='var(--red)'; }
+  }, 1000);
+}
+
+function addScore(pts) {
+  score += pts;
+  document.getElementById('scoreDisplay').textContent = score;
+}
+
+function checkMC(btn, groupId, corrects, feedback, fbId) {
+  const group = document.getElementById(groupId);
+  const btns = group.querySelectorAll('.option-btn');
+  if (btns[0].disabled) return;
+  btns.forEach(b => b.disabled = true);
+  const fb = document.getElementById(fbId);
+  fb.classList.add('show');
+  const chosen = btn.textContent.trim().replace(/['']/g,"'");
+  const ok = corrects.some(c => c.replace(/['']/g,"'") === chosen);
+  btn.classList.add(ok ? 'correct' : 'wrong');
+  fb.classList.toggle('ok', ok); fb.classList.toggle('err', !ok);
+  fb.textContent = (ok ? '✓ ' : '✗ ') + feedback;
+  if (!ok) btns.forEach(b => { if (corrects.some(c=>c.replace(/['']/g,"'")=== b.textContent.trim().replace(/['']/g,"'"))) b.classList.add('correct'); });
+  if (ok) addScore(8);
+}
+
+function checkBlank(inputId, corrects, feedback, fbId) {
+  const input = document.getElementById(inputId);
+  const fb = document.getElementById(fbId);
+  if (fb.classList.contains('show')) return;
+  fb.classList.add('show');
+  const val = input.value.trim().toLowerCase().replace(/['']/g,"'");
+  const ok = corrects.some(c => c.toLowerCase().replace(/['']/g,"'") === val);
+  input.classList.toggle('correct', ok); input.classList.toggle('wrong', !ok);
+  fb.classList.toggle('ok', ok); fb.classList.toggle('err', !ok);
+  fb.textContent = ok ? '✓ ' + feedback : '✗ Falsch. Mögliche Antworten: ' + corrects.join(' / ');
+  input.disabled = true;
+  if (ok) addScore(10);
+}
+
+// MATCHING
+const matchPairs = [
+  { en: 'mustn\'t', de: 'verboten! (stark)' },
+  { en: 'needn\'t', de: 'nicht nötig (aber erlaubt)' },
+  { en: 'must', de: 'Pflicht / unbedingt nötig' },
+  { en: 'can', de: 'erlaubt / möglich (informell)' },
+  { en: 'may', de: 'erlaubt (formell/höflich)' },
+  { en: 'can\'t', de: 'verboten / unmöglich' },
+  { en: 'may not', de: 'verboten (formell/offiziell)' },
+  { en: 'must vs. needn\'t', de: 'Pflicht vs. kein Zwang' },
+];
+
+function initMatch() {
+  const left = document.getElementById('match-left');
+  const right = document.getElementById('match-right');
+  if (left.children.length > 0) return;
+  const shuffledDe = shuffle([...matchPairs.map(p=>p.de)]);
+  matchPairs.forEach((p,i) => {
+    const el = document.createElement('div');
+    el.className = 'match-item'; el.textContent = p.en;
+    el.dataset.key = i; el.dataset.side = 'left';
+    el.onclick = () => selectMatch(el);
+    left.appendChild(el);
+  });
+  shuffledDe.forEach(de => {
+    const el = document.createElement('div');
+    el.className = 'match-item'; el.textContent = de;
+    el.dataset.de = de; el.dataset.side = 'right';
+    el.onclick = () => selectMatch(el);
+    right.appendChild(el);
+  });
+}
+
+function selectMatch(el) {
+  if (el.classList.contains('matched-ok') || el.classList.contains('matched-err')) return;
+  if (!matchSelected) {
+    matchSelected = el; el.classList.add('selected');
+  } else {
+    if (matchSelected === el) { el.classList.remove('selected'); matchSelected = null; return; }
+    if (matchSelected.dataset.side === el.dataset.side) {
+      matchSelected.classList.remove('selected'); matchSelected = el; el.classList.add('selected'); return;
+    }
+    const leftEl = matchSelected.dataset.side === 'left' ? matchSelected : el;
+    const rightEl = matchSelected.dataset.side === 'right' ? matchSelected : el;
+    const pair = matchPairs[leftEl.dataset.key];
+    const ok = pair.de === rightEl.dataset.de;
+    leftEl.classList.remove('selected');
+    leftEl.classList.add(ok ? 'matched-ok' : 'matched-err');
+    rightEl.classList.add(ok ? 'matched-ok' : 'matched-err');
+    if (ok) addScore(12);
+    const fb = document.getElementById('match-fb');
+    fb.classList.add('show');
+    fb.classList.toggle('ok', ok); fb.classList.toggle('err', !ok);
+    fb.textContent = ok ? '✓ Richtig!' : '✗ Nicht ganz – versuche es nochmal.';
+    if (!ok) setTimeout(() => { leftEl.classList.remove('matched-err'); rightEl.classList.remove('matched-err'); fb.classList.remove('show'); }, 1200);
+    matchSelected = null;
+  }
+}
+
+function resetMatch() {
+  document.getElementById('match-left').innerHTML = '';
+  document.getElementById('match-right').innerHTML = '';
+  matchSelected = null;
+  const fb = document.getElementById('match-fb');
+  fb.classList.remove('show','ok','err');
+  initMatch();
+}
+
+// SORTING
+const sortItems = [
+  { text: "You mustn't shout.", cat: "verbot" },
+  { text: "You can sit here.", cat: "erlaubnis" },
+  { text: "You must register.", cat: "pflicht" },
+  { text: "You needn't call.", cat: "kein-zwang" },
+  { text: "You may not enter.", cat: "verbot" },
+  { text: "May I ask a question?", cat: "erlaubnis" },
+  { text: "You must show your ticket.", cat: "pflicht" },
+  { text: "You needn't hurry.", cat: "kein-zwang" },
+  { text: "You can't park here.", cat: "verbot" },
+  { text: "You can use a pen.", cat: "erlaubnis" },
+  { text: "You must hand in your essay.", cat: "pflicht" },
+  { text: "You needn't bring food.", cat: "kein-zwang" },
+];
+
+function initSort() {
+  const bank = document.getElementById('sort-bank');
+  if (bank.children.length > 0) return;
+  sortSelected = null;
+  shuffle([...sortItems]).forEach(item => {
+    const el = document.createElement('div');
+    el.className = 'sort-word';
+    el.textContent = item.text;
+    el.dataset.cat = item.cat;
+    el.onclick = () => selectSort(el);
+    bank.appendChild(el);
+  });
+}
+
+function selectSort(el) {
+  if (el.classList.contains('zone-ok') || el.classList.contains('zone-err')) return;
+  document.querySelectorAll('.sort-word.selected-sort').forEach(w => w.classList.remove('selected-sort'));
+  if (sortSelected === el) { sortSelected = null; return; }
+  sortSelected = el;
+  el.classList.add('selected-sort');
+}
+
+function dropToZone(zone) {
+  if (!sortSelected) return;
+  const zoneEl = document.getElementById('zone-' + zone);
+  sortSelected.classList.remove('selected-sort');
+  sortSelected.onclick = () => returnToBank(sortSelected);
+  zoneEl.appendChild(sortSelected);
+  sortSelected = null;
+}
+
+function returnToBank(el) {
+  if (el.classList.contains('zone-ok') || el.classList.contains('zone-err')) return;
+  el.onclick = () => selectSort(el);
+  document.getElementById('sort-bank').appendChild(el);
+}
+
+function checkSort() {
+  let correct = 0, total = 0;
+  ['verbot','erlaubnis','pflicht','kein-zwang'].forEach(z => {
+    [...document.getElementById('zone-'+z).children].forEach(el => {
+      total++;
+      const ok = el.dataset.cat === z;
+      el.classList.add(ok ? 'zone-ok' : 'zone-err');
+      el.onclick = null;
+      if (ok) { correct++; addScore(5); }
+    });
+  });
+  const fb = document.getElementById('sort-fb');
+  fb.classList.add('show');
+  if (correct === total && total > 0) {
+    fb.classList.add('ok'); fb.classList.remove('err');
+    fb.textContent = `✓ Perfekt! Alle ${total} Sätze richtig sortiert!`;
+  } else {
+    fb.classList.add('err'); fb.classList.remove('ok');
+    fb.textContent = `${correct} von ${total} richtig. Rote Karten zurückklicken und nochmal versuchen.`;
+  }
+}
+
+function resetSort() {
+  const bank = document.getElementById('sort-bank');
+  ['verbot','erlaubnis','pflicht','kein-zwang'].forEach(z => {
+    [...document.getElementById('zone-'+z).children].forEach(el => {
+      el.classList.remove('zone-ok','zone-err','selected-sort');
+      el.onclick = () => selectSort(el);
+      bank.appendChild(el);
+    });
+  });
+  sortSelected = null;
+  const fb = document.getElementById('sort-fb');
+  fb.classList.remove('show','ok','err');
+}
+
+// QUIZ
+const quizQuestions = [
+  { s:"You ___ cheat in an exam.", a:"mustn't", opts:["mustn't","needn't","may","can"], t:"Du darfst bei einer Prüfung nicht schummeln." },
+  { s:"You ___ bring your ID – we know you here.", a:"needn't", opts:["needn't","must","may not","mustn't"], t:"Du brauchst deinen Ausweis nicht mitzubringen." },
+  { s:"___ I use a dictionary during the test?", a:"May", opts:["May","Must","Needn't","Mustn't"], t:"Darf ich ein Wörterbuch beim Test benutzen? (höflich)" },
+  { s:"You ___ wear a seatbelt – it's the law.", a:"must", opts:["must","needn't","may","can't"], t:"Du musst einen Sicherheitsgurt tragen." },
+  { s:"Students ___ run in the corridors.", a:"can't", opts:["can't","may","needn't","must"], t:"Schüler dürfen nicht auf den Fluren rennen." },
+  { s:"You ___ bring a snack – lunch is provided.", a:"needn't", opts:["needn't","mustn't","must","may not"], t:"Du brauchst keinen Snack mitzubringen." },
+  { s:"You ___ smoke in school buildings.", a:"may not", opts:["may not","can","needn't","must"], t:"In Schulgebäuden darf man nicht rauchen." },
+  { s:"You ___ borrow my pen if you want.", a:"can", opts:["can","mustn't","must","may not"], t:"Du kannst dir meinen Stift leihen." },
+  { s:"You ___ finish the whole worksheet – just do what you can.", a:"needn't", opts:["needn't","must","mustn't","may not"], t:"Du musst das ganze Arbeitsblatt nicht fertigmachen." },
+  { s:"You ___ talk during the silent reading time.", a:"mustn't", opts:["mustn't","can","may","needn't"], t:"Während der Lesestille darfst du nicht reden." },
+  { s:"Guests ___ use the pool after 10 pm.", a:"may not", opts:["may not","must","can","needn't"], t:"Gäste dürfen den Pool nach 22 Uhr nicht benutzen." },
+  { s:"You ___ buy a ticket – children under 5 are free.", a:"needn't", opts:["needn't","must","mustn't","can't"], t:"Du brauchst kein Ticket zu kaufen." },
+  { s:"___ I help you with your bags?", a:"Can", opts:["Can","Must","Needn't","Mustn't"], t:"Kann ich dir mit deinen Taschen helfen?" },
+  { s:"You ___ submit your project by Friday – no extensions.", a:"must", opts:["must","may","needn't","can't"], t:"Du musst dein Projekt bis Freitag abgeben." },
+  { s:"You ___ whisper – no one can hear us here.", a:"needn't", opts:["needn't","mustn't","must","may not"], t:"Du brauchst nicht zu flüstern." },
+];
+
+function startQuiz() {
+  showSection('quiz');
+  quizIndex=0; quizCorrect=0; quizResults=[];
+  renderQuizQ();
+}
+
+function renderQuizQ() {
+  const c = document.getElementById('quizContent');
+  if (quizIndex >= quizQuestions.length) { showResult(c); return; }
+  const q = quizQuestions[quizIndex];
+  const opts = shuffle([...q.opts]);
+  const dots = quizQuestions.map((_,i) => {
+    let cls='progress-dot';
+    if(i<quizIndex) cls+=quizResults[i]?' done':' wrong-dot';
+    else if(i===quizIndex) cls+=' active';
+    return `<div class="${cls}"></div>`;
+  }).join('');
+  c.innerHTML=`
+    <div class="progress-dots">${dots}</div>
+    <div class="quiz-counter">Frage ${quizIndex+1} von ${quizQuestions.length}</div>
+    <div class="quiz-bar-bg"><div class="quiz-bar" style="width:${(quizIndex/quizQuestions.length)*100}%"></div></div>
+    <div class="quiz-card fade-in">
+      <div class="quiz-sentence">${q.s.replace('___','<span class="blank-word">_____</span>')}</div>
+      <div class="quiz-translation">${q.t}</div>
+      <div class="quiz-options">
+        ${opts.map(o=>`<button class="quiz-opt" onclick="answerQ(this,'${esc(o)}','${esc(q.a)}')">${o}</button>`).join('')}
+      </div>
+      <button class="quiz-next" id="qnext" onclick="nextQ()">Weiter →</button>
+    </div>`;
+}
+
+function esc(s){ return s.replace(/\\/g,'\\\\').replace(/'/g,"\\'"); }
+
+function answerQ(btn, chosen, correct) {
+  document.querySelectorAll('.quiz-opt').forEach(b=>b.disabled=true);
+  const ok = chosen===correct;
+  btn.classList.add(ok?'correct':'wrong');
+  if(ok){quizCorrect++;addScore(15);quizResults.push(true);}
+  else{
+    quizResults.push(false);
+    document.querySelectorAll('.quiz-opt').forEach(b=>{if(b.textContent.trim()===correct)b.classList.add('correct');});
+  }
+  document.getElementById('qnext').classList.add('show');
+}
+
+function nextQ(){ quizIndex++; renderQuizQ(); }
+
+function showResult(c) {
+  const pct=Math.round((quizCorrect/quizQuestions.length)*100);
+  const msg=pct>=90?'🎉 Ausgezeichnet! Du hast die Modalverben perfekt verstanden.'
+    :pct>=70?'👍 Gut gemacht! Schau dir die schwierigen Punkte nochmal an.'
+    :'💪 Noch etwas Übung nötig. Lies die Regeln nochmal durch – du schaffst das!';
+  c.innerHTML=`
+    <div class="result-card fade-in">
+      <div class="result-score">${quizCorrect}/${quizQuestions.length}</div>
+      <div class="result-label">${pct}% richtig · ${score} Gesamtpunkte</div>
+      <div class="result-msg">${msg}</div>
+      <button class="btn-restart" onclick="startQuiz()">Quiz wiederholen</button><br>
+      <button class="btn-secondary" onclick="showSection('practice')">Übungen wiederholen</button>
+    </div>`;
+}
+
+function shuffle(a){
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+  return a;
+}
+</script>
+</body>
+</html>
